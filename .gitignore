@@ -1,0 +1,11 @@
+# Ignore all files in the shared_storage directory
+shared_storage/*
+
+# Ignore all files in the skills directory
+skills/*
+
+# Ignore all files in the workspace directory
+workspace/*
+.tmp.driveupload
+# Ignore all files in the .env file
+.env

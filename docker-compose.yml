@@ -1,0 +1,21 @@
+services:
+  openclaw-agent:
+    build: .
+    container_name: openclaw_agent
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SKILLS_HOST_PATH=d:\openclaw-agent\skills
+      - WORKSPACE_HOST_PATH=d:\openclaw-agent\shared_storage
+    env_file:
+      - .env
+    volumes:
+      # Mount the storage location so the agent can read/write files here
+      - ./shared_storage:/workspace/data
+      # Mount custom skills into the agent
+      - ./skills:/app/skills
+      # Mount Docker socket to allow OpenClaw to spawn sandboxed skill containers
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      # Expose Web UI or API port if applicable
+      - "8080:8080"
